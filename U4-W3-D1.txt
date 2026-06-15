@@ -1,0 +1,182 @@
+inserisco i diversi dati 
+
+CLIENTI
+
+INSERT INTO clienti(nome, cognome,anno_di_nascita, regione_residenza)
+VALUES('Mario', 'Rossi', 1990, 'lombardia'),
+('Luigi', 'Verdi', 1990, 'Veneto'),
+('Anna', 'Bianchi', 1995, 'Piemonte'),
+('Sara', 'Neri', 1988, 'Lazio'),
+('Marco', 'Ferrari', 1979, 'Emilia-Romagna'),
+('Giulia', 'Romano', 1992, 'Sicilia'),
+('Alessandro', 'Gallo', 1987, 'Campania'),
+('Francesca', 'Conti', 1998, 'Toscana'),
+('Davide', 'Ricci', 1983, 'Liguria'),
+('Elena', 'Marino', 1991, 'Puglia'),
+('Matteo', 'Greco', 1986, 'Calabria'),
+('Chiara', 'Lombardi', 1997, 'Umbria'),
+('Federico', 'Moretti', 1984, 'Marche'),
+('Valentina', 'Barbieri', 1993, 'Abruzzo'),
+('Simone', 'Fontana', 1989, 'Friuli-Venezia Giulia');
+
+
+FATTURE
+
+INSERT INTO fatture(
+    tipologia,
+    importo,
+    iva,
+    id_cliente,
+    data_fattura,
+    numero_fornitore)
+
+	VALUES
+( 'Vendita', 120.00, 20.00, 1,  '2025-01-10', 1),
+( 'Vendita', 250.00, 20.00, 2,  '2025-01-12', 2),
+( 'Vendita', 340.00, 22.00, 3,  '2025-01-15', 1),
+( 'Vendita', 89.99,  22.00, 4,  '2025-01-18', 2),
+( 'Vendita', 560.00, 22.00, 5,  '2025-01-20', 1),
+( 'Vendita', 75.50,  20.00, 6,  '2025-01-22', 2),
+( 'Vendita', 430.00, 22.00, 7,  '2025-01-25', 3),
+( 'Vendita', 210.00, 22.00, 8,  '2025-01-27', 4),
+( 'Vendita', 999.99, 20.00, 9,  '2025-02-01', 1),
+( 'Vendita', 150.00, 22.00, 10, '2025-02-03', 2),
+( 'Vendita', 305.00, 22.00, 11, '2025-02-05', 6),
+( 'Vendita', 420.00, 20.00, 12, '2025-02-07', 2),
+( 'Vendita', 88.00,  22.00, 13, '2025-02-09', 5),
+( 'Vendita', 670.00, 20.00, 14, '2025-02-11', 8),
+( 'Vendita', 540.00, 22.00, 15, '2025-02-13', 5),
+( 'Vendita', 230.00, 22.00, 1,  '2025-02-15', 5),
+( 'Vendita', 310.00, 22.00, 2,  '2025-02-17', 8),
+( 'Vendita', 1200.00,20.00, 3,  '2025-02-19', 5),
+( 'Vendita', 99.90,  22.00, 4,  '2025-02-21', 10),
+( 'Vendita', 450.00, 22.00, 5,  '2025-02-23', 10),
+( 'Vendita', 600.00, 20.00, 6,  '2025-02-25', 9),
+( 'Vendita', 275.00, 20.00, 7,  '2025-02-27', 9);
+
+
+SELECT * FROM fatture
+
+
+
+FORNITORI
+
+INSERT INTO fornitori (
+    denominazione,
+    regione_residenza
+)
+VALUES
+('Tech Distribuzione Srl', 'Lombardia'),
+('Innova Components Spa', 'Veneto'),
+('Digital Supply Italia', 'Emilia-Romagna'),
+('SmartTech Wholesale', 'Piemonte'),
+('EuroElettronica Srl', 'Lazio'),
+('Nordic Tech Group', 'Trentino-Alto Adige'),
+('Sicilia Informatica Srl', 'Sicilia'),
+('Adriatica Supplies Spa', 'Marche'),
+('Toscana Tech Partners', 'Toscana'),
+('Campania Digital Hub', 'Campania');
+
+
+SELECT * FROM fornitori;
+
+
+
+
+PRODOTTI
+
+INSERT INTO prodotti (
+    descrizione,
+    in_produzione,
+    in_commercio,
+    data_attivazione,
+    data_disattivazione
+)
+VALUES
+('Laptop Gaming 15 pollici', TRUE, TRUE, '2024-01-10', NULL),
+('Monitor 27 pollici 4K', TRUE, TRUE, '2024-02-15', NULL),
+('Tastiera meccanica RGB', TRUE, TRUE, '2024-03-01', NULL),
+('Mouse wireless ergonomico', TRUE, TRUE, '2024-03-10', NULL),
+('Stampante laser multifunzione', TRUE, TRUE, '2023-11-20', NULL),
+('Smartphone Android 128GB', TRUE, TRUE, '2024-01-25', NULL),
+('Tablet 10 pollici', TRUE, TRUE, '2024-02-05', NULL),
+('Cuffie Bluetooth Noise Cancelling', TRUE, TRUE, '2024-02-20', NULL),
+('Webcam Full HD', TRUE, TRUE, '2024-03-15', NULL),
+('Hard Disk SSD 1TB', TRUE, TRUE, '2023-12-01', NULL),
+('Router WiFi 6', TRUE, TRUE, '2024-01-18', NULL),
+('Smartwatch fitness', TRUE, TRUE, '2024-02-28', NULL),
+('Altoparlante Bluetooth portatile', TRUE, TRUE, '2024-03-22', NULL),
+('Docking station USB-C', TRUE, TRUE, '2024-01-30', NULL),
+('Monitor ultrawide 34 pollici', TRUE, TRUE, '2024-02-10', NULL);
+
+SELECT * FROM prodotti;
+
+
+ESERCIZIO 1
+
+- SELECT* FROM clienti WHERE nome= 'Mario'
+
+ESERCIZIO 2
+
+- SELECT nome, cognome FROM clienti WHERE anno_di_nascita = 1982;
+
+ESERCIZIO 3
+
+- SELECT COUNT(*) FROM fatture WHERE iva = 20;
+
+ESERCIZIO 4
+
+- SELECT * FROM prodotti 
+WHERE EXTRACT(YEAR FROM data_attivazione)=2017
+AND(in_produzione = true OR in_commercio = true);
+
+
+ESERCIZIO 5
+
+- SELECT * FROM fatture
+JOIN clienti ON fatture.id_cliente= clienti.numero_cliente
+WHERE fatture.importo < 1000 
+
+
+ESERCIZIO 6
+
+- SELECT numero_fattura, importo, iva, data_fattura, denominazione
+FROM fatture
+JOIN fornitori ON fatture.numero_fornitore= fornitori.numero_fornitore 
+
+ESERCIZIO 7
+- SELECT EXTRACT(YEAR FROM data_fattura), COUNT(*) FROM fatture WHERE iva=20 GROUP BY EXTRACT(YEAR FROM data_fattura)
+
+ESERCIZIO 8
+- SELECT EXTRACT(YEAR FROM data_fattura), COUNT(*), SUM(importo) FROM fatture WHERE iva=20 GROUP BY EXTRACT(YEAR FROM data_fattura)
+
+EXTRA !!!!!
+
+ESERCIZIO 1 
+
+- SELECT EXTRACT(YEAR FROM data_fattura) AS anno,
+COUNT(*)
+
+FROM fatture 
+WHERE tipologia='A'
+GROUP BY EXTRACT(YEAR FROM data_fattura)
+HAVING COUNT(*) > 2;
+
+
+ESERCIZIO 2 
+
+- SELECT
+clienti.regione_residenza,
+SUM(fatture.importo) AS totale_importi
+FROM fatture
+JOIN clienti ON fatture.id_cliente = clienti.numero_cliente
+GROUP BY clienti.regione_residenza
+ 
+
+ESERCIZIO 3 
+
+- SELECT COUNT(DISTINCT clienti.numero_cliente) FROM clienti 
+JOIN fatture ON clienti.numero_cliente = fatture.id_cliente
+
+WHERE anno_di_nascita = 1980 AND fatture.importo> 50
+
